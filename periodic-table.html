@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초등학생이 알기 쉬운 원소주기율표 — 생활 속 화학 실험실</title>
+  <meta name="description" content="초등학생 눈높이에 맞춰 쉽게 설명한 핵심 29개 원소와 118개 전체 원소주기율표, 전자 껍질 모형, 학용품 연결 도감입니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/>
+            <path d="M8.5 14h7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">생활 속 화학 실험실</span>
+          <span class="brand-sub">초등학생 학용품 원소 탐험</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="index.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+          생활 물건 (학용품)
+        </a>
+        <a class="nav-link" href="periodic-table.html" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          초등 원소주기율표
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-hero">
+      <div class="container">
+        <div class="pt-hero-row">
+          <div>
+            <h1>초등학생이 알기 쉬운 원소주기율표</h1>
+            <p>
+              세상의 모든 물건을 만드는 기본 알갱이인 원소들을 성질이 비슷한 가족끼리 모아 놓은 표예요.
+              궁금한 원소를 누르면 원자 모형과 그 원소가 들어 있는 학용품까지 한 번에 볼 수 있어요.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="index.html">학용품 도감으로 돌아가기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="원소주기율표 탐색">
+      <div class="pt-controls-bar">
+        <div class="pt-controls-top">
+          <div class="mode-switch" role="group" aria-label="주기율표 보기 방식">
+            <button type="button" class="mode-btn" id="mode-kid" aria-pressed="true">초등 필수 원소 (29개)</button>
+            <button type="button" class="mode-btn" id="mode-full" aria-pressed="false">전체 주기율표 (118개)</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <label for="pt-search" class="sr-only">원소 이름, 기호, 번호 검색</label>
+            <input id="pt-search" class="search-input" type="search" placeholder="탄소, Fe, 6, 연필 검색">
+          </div>
+        </div>
+
+        <div class="legend-row" id="legend-row" role="group" aria-label="원소 가족 분류">
+          <!-- Legend filter buttons rendered by js/periodic-table.js -->
+        </div>
+      </div>
+
+      <div class="pt-layout">
+        <div id="pt-board-area" aria-live="polite">
+          <!-- Either kid-core grid or full 18-column periodic table rendered here -->
+        </div>
+
+        <aside class="inspector-card" id="inspector-card" aria-label="선택한 원소 상세 정보">
+          <!-- Selected element inspector rendered by js/periodic-table.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mini Elementary Chemistry Quiz -->
+    <section class="quiz-section" aria-label="학용품 원소 미니 퀴즈">
+      <div class="container">
+        <div class="quiz-card">
+          <h2>배운 원소 확인하기 — 3문제 미니 퀴즈</h2>
+          <p class="quiz-sub">위 주기율표와 학용품 이야기를 떠올리며 알맞은 원소 기호를 골라 보세요.</p>
+          <div class="quiz-grid" id="quiz-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>생활 속 화학 실험실</strong> — 대한화학회 표준 원소명 기준 초등학생 과학 학습 페이지
+      </div>
+      <div class="footer-links">
+        <a href="index.html">생활 물건</a>
+        <a href="periodic-table.html">원소주기율표</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/periodic-table.js"></script>
+</body>
+</html>

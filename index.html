@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>생활 속 화학 실험실 — 초등학생 학용품 원소 도감</title>
+  <meta name="description" content="필통, 연필, 지우개, 가위 등 초등학생 학용품에 숨어 있는 화학 원소 기호와 초등학생이 알기 쉬운 원소주기율표를 만나 보세요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/>
+            <path d="M8.5 14h7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">생활 속 화학 실험실</span>
+          <span class="brand-sub">초등학생 학용품 원소 탐험</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="index.html" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+          생활 물건 (학용품)
+        </a>
+        <a class="nav-link" href="periodic-table.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          초등 원소주기율표
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Interactive Pencil Chemistry Lab Bench -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>필통 속 학용품에는 어떤 원소가 숨어 있을까?</h1>
+          <p class="hero-lead">
+            매일 쓰는 연필, 필통, 지우개, 가위까지 모두 작은 화학 원소들이 모여 만들어졌어요.
+            물건 사진과 원소 기호를 눌러 보며 내 책상 위 숨은 과학을 찾아보세요.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">학용품 도감 보기</a>
+            <a class="btn btn-secondary" href="periodic-table.html">초등 원소주기율표 열기</a>
+          </div>
+        </div>
+
+        <div class="lab-bench" aria-label="연필 분해 실험대">
+          <div class="lab-bench-ruler">
+            <span>연필 분해 실험대 — 원소 기호를 눌러 보세요</span>
+            <div class="lab-bench-ruler-ticks" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="bench-stage" id="pencil-bench-stage">
+            <img src="images/pencil.jpg" alt="노란색 나무 연필의 연필심, 몸체, 알루미늄 고리, 지우개">
+            <!-- Hotspots injected by js/home.js -->
+          </div>
+
+          <div class="bench-readout" id="bench-readout" aria-live="polite">
+            <!-- Active hotspot explanation injected by js/home.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Element Filter Ribbon -->
+    <section class="element-ribbon-section" aria-label="원소별 학용품 찾기">
+      <div class="container">
+        <div class="ribbon-box">
+          <div class="ribbon-header">
+            <h2>원소 기호로 학용품 찾아보기</h2>
+            <p class="ribbon-hint">원소를 누르면 그 원소가 들어 있는 학용품만 골라 보여 줘요.</p>
+          </div>
+          <div class="element-ribbon" id="element-ribbon"></div>
+          <div class="active-element-banner" id="active-element-banner" hidden>
+            <p id="active-element-text"></p>
+            <div class="active-element-actions">
+              <a class="bench-link" id="active-element-pt-link" href="periodic-table.html">주기율표에서 자세히 보기</a>
+              <button type="button" class="btn btn-secondary" id="clear-element-filter" style="padding: 6px 12px; font-size: 0.84rem;">전체 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- School Supplies Specimen Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="catalog-heading">
+            <h2>초등학생 학용품 화학 도감</h2>
+            <p>각 학용품에 들어 있는 원소 기호를 누르면 원소주기율표 설명으로 바로 이동해요.</p>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-tabs" role="group" aria-label="학용품 분류">
+              <button type="button" class="filter-tab" data-category="전체" aria-pressed="true">전체</button>
+              <button type="button" class="filter-tab" data-category="필기구" aria-pressed="false">필기구</button>
+              <button type="button" class="filter-tab" data-category="정리·도구" aria-pressed="false">정리·도구</button>
+              <button type="button" class="filter-tab" data-category="미술·생활" aria-pressed="false">미술·생활</button>
+            </div>
+
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <label for="supply-search" class="sr-only">학용품 또는 원소 검색</label>
+              <input id="supply-search" class="search-input" type="search" placeholder="연필, 필통, 탄소, Fe 검색">
+            </div>
+          </div>
+        </div>
+
+        <div class="supply-grid" id="supply-grid">
+          <!-- Cards rendered by js/home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Periodic Table Callout -->
+    <section class="promo-section">
+      <div class="container">
+        <div class="promo-card">
+          <div class="promo-copy">
+            <h2>초등학생이 알기 쉬운 원소주기율표로 떠나 볼까요?</h2>
+            <p>
+              수소(H)부터 칼슘(Ca)까지 꼭 알아야 할 핵심 원소는 큰 카드로 쉽게, 118개 전체 원소도 한눈에 볼 수 있어요.
+              원자 속 전자가 빙글빙글 도는 모습도 직접 확인해 보세요.
+            </p>
+          </div>
+
+          <div class="promo-tiles" aria-hidden="true">
+            <div class="promo-mini-tile cat-nonmetal"><small>1</small><strong>H</strong></div>
+            <div class="promo-mini-tile cat-nonmetal"><small>6</small><strong>C</strong></div>
+            <div class="promo-mini-tile cat-post-transition"><small>13</small><strong>Al</strong></div>
+            <div class="promo-mini-tile cat-transition-metal"><small>26</small><strong>Fe</strong></div>
+          </div>
+
+          <a class="btn btn-teal" href="periodic-table.html">원소주기율표 보러 가기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- School Supply Detail Inspection Modal -->
+  <div class="modal-backdrop" id="supply-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">학용품 관찰 노트</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="관찰 창 닫기">&times;</button>
+      </div>
+      <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>생활 속 화학 실험실</strong> — 초등학생을 위한 학용품 원소 기호 및 원소주기율표 안내
+      </div>
+      <div class="footer-links">
+        <a href="index.html">생활 물건</a>
+        <a href="periodic-table.html">원소주기율표</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
