@@ -629,6 +629,21 @@ a {
   font-size: clamp(1.6rem, 2.5vw, 2.05rem);
   font-weight: 400;
   margin: 0 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-count {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--lab-cobalt);
+  color: #FFFFFF;
+  border: 1.5px solid var(--lab-border);
 }
 
 .catalog-heading p {
@@ -646,6 +661,7 @@ a {
 
 .filter-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   background: var(--lab-surface);
   border: 2px solid var(--lab-border);
   border-radius: 8px;
@@ -1328,6 +1344,27 @@ a {
   text-overflow: ellipsis;
 }
 
+.kid-el-rep {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.92;
+  min-width: 0;
+}
+
+.kid-el-rep svg {
+  flex-shrink: 0;
+}
+
+.kid-el-rep span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Mode 2: Full 18-Column Periodic Table */
 .full-pt-scroll {
   overflow-x: auto;
@@ -1519,6 +1556,86 @@ a {
   gap: 16px;
 }
 
+/* Representative Everyday Object Showcase inside Inspector */
+.rep-box {
+  background: var(--el-bg, var(--lab-surface-muted));
+  border: 2px solid var(--el-bd, var(--lab-border));
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rep-thumb {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--lab-border);
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.rep-icon-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  border: 2px solid var(--el-bd, var(--lab-border));
+  background: #FFFFFF;
+  color: var(--el-ink, var(--lab-ink));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rep-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.rep-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--el-ink, var(--lab-ink));
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--el-bd, var(--lab-border-soft));
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.rep-info h3 {
+  margin: 0 0 3px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--lab-ink);
+  word-break: keep-all;
+}
+
+.rep-info p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--lab-ink);
+  opacity: 0.88;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.rep-jump-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--lab-cobalt);
+  text-decoration: none;
+}
+
+.rep-jump-link:hover {
+  text-decoration: underline;
+}
+
 /* Bohr Atom Model Visualization */
 .bohr-box {
   background: var(--lab-bg);
@@ -1589,6 +1706,9 @@ a {
 .related-supplies {
   display: grid;
   gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .related-supply-link {
@@ -1642,6 +1762,15 @@ a {
   box-shadow: 5px 5px 0 var(--lab-shadow);
 }
 
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
 .quiz-card h2 {
   font-family: var(--font-display);
   font-size: 1.4rem;
@@ -1650,9 +1779,65 @@ a {
 }
 
 .quiz-sub {
-  margin: 0 0 18px;
+  margin: 0;
   color: var(--lab-ink-muted);
   font-size: 0.92rem;
+  word-break: keep-all;
+}
+
+.quiz-score-pill {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--lab-border);
+  background: var(--lab-surface-muted);
+  color: var(--lab-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 2px 2px 0 var(--lab-border);
+}
+
+.quiz-score-pill.is-complete {
+  background: #DCFCE7;
+  color: #14532D;
+  border-color: #16A34A;
+}
+
+.quiz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.86rem;
+}
+
+.quiz-celebrate {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #DCFCE7;
+  border: 2px solid #16A34A;
+  color: #14532D;
+  font-weight: 700;
+  font-size: 0.94rem;
+  word-break: keep-all;
+}
+
+.quiz-celebrate[hidden] {
+  display: none;
 }
 
 .quiz-grid {
@@ -1668,7 +1853,48 @@ a {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-item.is-solved {
+  border-color: #16A34A;
+  background: #F4FDF7;
+}
+
+.quiz-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quiz-num {
+  font-family: var(--font-symbol);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--lab-cobalt);
+  background: #E6F0FA;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.quiz-hint-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--lab-ink-muted);
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-border-soft);
+  border-radius: 5px;
+  padding: 2px 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.quiz-hint-tag:hover {
+  border-color: var(--lab-cobalt);
+  color: var(--lab-cobalt);
 }
 
 .quiz-q {

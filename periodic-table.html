@@ -55,7 +55,7 @@
             <h1>초등학생이 알기 쉬운 원소주기율표</h1>
             <p>
               세상의 모든 물건을 만드는 기본 알갱이인 원소들을 성질이 비슷한 가족끼리 모아 놓은 표예요.
-              궁금한 원소를 누르면 원자 모형과 그 원소가 들어 있는 학용품까지 한 번에 볼 수 있어요.
+              궁금한 원소를 누르면 <strong>그 원소를 대표하는 물건</strong>과 원자 모형, 연결된 생활 물건까지 한 번에 볼 수 있어요.
             </p>
           </div>
           <a class="btn btn-secondary" href="index.html">학용품 도감으로 돌아가기</a>
@@ -77,7 +77,7 @@
               <path d="m21 21-4.3-4.3"/>
             </svg>
             <label for="pt-search" class="sr-only">원소 이름, 기호, 번호 검색</label>
-            <input id="pt-search" class="search-input" type="search" placeholder="탄소, Fe, 6, 연필 검색">
+            <input id="pt-search" class="search-input" type="search" placeholder="탄소, Fe, 바나나, 풍선, 연필 검색">
           </div>
         </div>
 
@@ -98,11 +98,29 @@
     </section>
 
     <!-- Mini Elementary Chemistry Quiz -->
-    <section class="quiz-section" aria-label="학용품 원소 미니 퀴즈">
+    <section class="quiz-section" id="quiz" aria-label="학용품 원소 미니 퀴즈">
       <div class="container">
         <div class="quiz-card">
-          <h2>배운 원소 확인하기 — 3문제 미니 퀴즈</h2>
-          <p class="quiz-sub">위 주기율표와 학용품 이야기를 떠올리며 알맞은 원소 기호를 골라 보세요.</p>
+          <div class="quiz-header">
+            <div>
+              <h2>배운 원소 확인하기 — 학용품 원소 미니 퀴즈</h2>
+              <p class="quiz-sub">32종 학용품과 주기율표 이야기를 떠올리며 알맞은 원소 기호를 골라 보세요. 정답을 맞히면 위 주기율표에서 그 원소를 바로 보여 줘요.</p>
+            </div>
+            <div class="quiz-score-pill" id="quiz-score" aria-live="polite">맞힌 문제 0 / 15</div>
+          </div>
+
+          <div class="quiz-toolbar">
+            <div class="mode-switch" role="group" aria-label="퀴즈 풀이 방식">
+              <button type="button" class="mode-btn" id="quiz-mode-all" aria-pressed="true">전체 풀기 (15문제)</button>
+              <button type="button" class="mode-btn" id="quiz-mode-random" aria-pressed="false">랜덤 6문제 도전</button>
+            </div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-shuffle-btn">문제 순서 섞기</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn">다시 풀기</button>
+            </div>
+          </div>
+
+          <div class="quiz-celebrate" id="quiz-celebrate" hidden aria-live="polite"></div>
           <div class="quiz-grid" id="quiz-grid"></div>
         </div>
       </div>

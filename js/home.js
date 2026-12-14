@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (() => {
-  const { ELEMENTS, ELEMENT_MAP, SCHOOL_SUPPLIES, PENCIL_HOTSPOTS } = window.CHEM_DATA;
+  const { ELEMENTS, ELEMENT_MAP, SCHOOL_SUPPLIES, PENCIL_HOTSPOTS, QUIZ_DATA } = window.CHEM_DATA;
 
   const state = {
     category: '전체',
@@ -21,12 +21,18 @@
   const activeBannerLink = document.getElementById('active-element-pt-link');
   const clearElementBtn = document.getElementById('clear-element-filter');
   const supplyGrid = document.getElementById('supply-grid');
+  const catalogCountEl = document.getElementById('catalog-count');
   const searchInput = document.getElementById('supply-search');
   const filterTabs = document.querySelectorAll('.filter-tab');
   const modal = document.getElementById('supply-modal');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
   const modalCloseBtn = document.getElementById('modal-close');
+  const homeQuizGrid = document.getElementById('home-quiz-grid');
+  const homeQuizScore = document.getElementById('home-quiz-score');
+  const homeQuizCelebrate = document.getElementById('home-quiz-celebrate');
+  const homeQuizShuffleBtn = document.getElementById('home-quiz-shuffle');
+  const homeQuizResetBtn = document.getElementById('home-quiz-reset');
 
   // --------------------------------------------------------------------------
   // 1. Hero Interactive Pencil Lab Bench
@@ -152,8 +158,23 @@
     });
   }
 
+  function updateTabCounts() {
+    filterTabs.forEach((tab) => {
+      const cat = tab.dataset.category;
+      const count = cat === '전체'
+        ? SCHOOL_SUPPLIES.length
+        : SCHOOL_SUPPLIES.filter((item) => item.category === cat).length;
+      tab.textContent = `${cat} (${count})`;
+    });
+  }
+
   function renderSupplies() {
     const items = getFilteredSupplies();
+    if (catalogCountEl) {
+      catalogCountEl.textContent = items.length === SCHOOL_SUPPLIES.length
+        ? `총 ${SCHOOL_SUPPLIES.length}종`
+        : `${items.length} / ${SCHOOL_SUPPLIES.length}종`;
+    }
     supplyGrid.innerHTML = '';
 
     if (items.length === 0) {
@@ -301,7 +322,106 @@
   });
 
   // --------------------------------------------------------------------------
-  // 5. Event Listeners & Init
+  // 5. Homepage Quick 3-Question Mini Quiz
+  // --------------------------------------------------------------------------
+  const homeQuizState = {
+    questions: [],
+    solvedIds: new Set(),
+  };
+
+  function pickRandomQuizSet(count = 3) {
+    const pool = [...QUIZ_DATA];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    homeQuizState.questions = pool.slice(0, count);
+    homeQuizState.solvedIds.clear();
+    renderHomeQuiz();
+  }
+
+  function updateHomeQuizScore() {
+    const total = homeQuizState.questions.length;
+    const solved = homeQuizState.solvedIds.size;
+    if (homeQuizScore) {
+      homeQuizScore.textContent = `맞힌 문제 ${solved} / ${total}`;
+      homeQuizScore.classList.toggle('is-complete', solved === total && total > 0);
+    }
+    if (homeQuizCelebrate) {
+      if (solved === total && total > 0) {
+        homeQuizCelebrate.hidden = false;
+        homeQuizCelebrate.textContent = '3문제 모두 정답이에요! "새 3문제 뽑기"를 누르거나 주기율표 페이지에서 15문제 전체에 도전해 보세요!';
+      } else {
+        homeQuizCelebrate.hidden = true;
+      }
+    }
+  }
+
+  function renderHomeQuiz() {
+    if (!homeQuizGrid) return;
+    homeQuizGrid.innerHTML = '';
+    updateHomeQuizScore();
+
+    homeQuizState.questions.forEach((q, idx) => {
+      const box = document.createElement('div');
+      box.className = 'quiz-item';
+
+      const optsHtml = q.options
+        .map((opt) => `<button type="button" class="quiz-opt" data-sym="${opt.symbol}">${opt.label}</button>`)
+        .join('');
+
+      box.innerHTML = `
+        <div class="quiz-item-top">
+          <span class="quiz-num">문제 ${idx + 1}</span>
+          <button type="button" class="quiz-hint-tag" data-supply-id="${q.supplyId}">힌트: ${q.supplyName}</button>
+        </div>
+        <p class="quiz-q">${q.question}</p>
+        <div class="quiz-options">${optsHtml}</div>
+        <p class="quiz-feedback" aria-live="polite"></p>
+      `;
+
+      box.querySelector('.quiz-hint-tag').addEventListener('click', () => {
+        openSupplyModal(q.supplyId);
+      });
+
+      const feedback = box.querySelector('.quiz-feedback');
+      const buttons = box.querySelectorAll('.quiz-opt');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+          const picked = btn.dataset.sym;
+          if (picked === q.answer) {
+            btn.classList.add('is-correct');
+            box.classList.add('is-solved');
+            feedback.textContent = q.explain;
+            feedback.style.color = '#14532D';
+            homeQuizState.solvedIds.add(q.id);
+            updateHomeQuizScore();
+          } else {
+            btn.classList.add('is-wrong');
+            feedback.textContent = '아쉬워요! 위 "힌트" 버튼을 눌러 학용품 관찰 노트를 확인해 보세요.';
+            feedback.style.color = '#881337';
+          }
+        });
+      });
+
+      homeQuizGrid.appendChild(box);
+    });
+  }
+
+  if (homeQuizShuffleBtn) {
+    homeQuizShuffleBtn.addEventListener('click', () => pickRandomQuizSet(3));
+  }
+  if (homeQuizResetBtn) {
+    homeQuizResetBtn.addEventListener('click', () => {
+      homeQuizState.solvedIds.clear();
+      renderHomeQuiz();
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. Event Listeners & Init
   // --------------------------------------------------------------------------
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -323,8 +443,10 @@
   });
 
   renderPencilHotspots();
+  updateTabCounts();
   renderElementRibbon();
   renderSupplies();
+  pickRandomQuizSet(3);
 
   // Check URL query ?item=<id> for bidirectional jump from Periodic Table page
   const params = new URLSearchParams(window.location.search);

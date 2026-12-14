@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (() => {
-  const { CATEGORY_META, ELEMENTS, ELEMENT_MAP, SCHOOL_SUPPLIES } = window.CHEM_DATA;
+  const { CATEGORY_META, ELEMENTS, ELEMENT_MAP, SCHOOL_SUPPLIES, QUIZ_DATA } = window.CHEM_DATA;
 
   const state = {
     mode: 'kid', // 'kid' (29 core) | 'full' (118 table)
@@ -12,7 +12,8 @@
     search: '',
   };
 
-  // Precompute which school supplies contain each element
+  // Precompute which school supplies / representative objects contain each element
+  const SUPPLY_MAP = Object.fromEntries(SCHOOL_SUPPLIES.map((s) => [s.id, s]));
   const SUPPLY_BY_ELEMENT = {};
   SCHOOL_SUPPLIES.forEach((item) => {
     item.elements.forEach((e) => {
@@ -20,6 +21,45 @@
       SUPPLY_BY_ELEMENT[e.symbol].push({ item, part: e.part });
     });
   });
+
+  // Crisp laboratory SVG icons for each element's representative object
+  const REP_ICONS = {
+    drop: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+    balloon: '<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v6"/><path d="M10 16h4"/>',
+    battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/><path d="M8 12h4"/><path d="M10 10v4"/>',
+    gem: '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/>',
+    beaker: '<path d="M5 3h14"/><path d="M6 3v14a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V3"/><path d="M6 14h12"/>',
+    diamond: '<path d="M12 2l9 7-9 13L3 9z"/><path d="M3 9h18"/>',
+    bag: '<path d="M6 6h12l1 14H5z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/>',
+    air: '<path d="M4 8h11a3 3 0 1 0-3-3"/><path d="M2 12h16a3 3 0 1 1-3 3"/><path d="M4 16h8"/>',
+    tooth: '<path d="M7 3c-2.5 0-4 2.2-4 5 0 3 1.4 5.5 2 9 .3 1.8 1.5 3 2.5 3s1.5-1.2 2-3c.4-1.2 1-2 2.5-2s2.1.8 2.5 2c.5 1.8 1 3 2 3s2.2-1.2 2.5-3c.6-3.5 2-6 2-9 0-2.8-1.5-5-4-5-1.8 0-3 .8-5 .8S8.8 3 7 3z"/>',
+    neon: '<rect x="2" y="6" width="20" height="12" rx="3"/><path d="M7 12h4"/><path d="M14 10v4"/><path d="M17 10v4"/>',
+    salt: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/>',
+    spark: '<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>',
+    can: '<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M6 8h12"/><path d="M10 4v4"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    flame: '<path d="M12 2c2.5 3 5 6 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5.5 0 2 1 3 2 3.5-1-2.5 0-5.5 1-8z"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',
+    bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/>',
+    fruit: '<path d="M5 17c5 3 12 0 14-8 .4-1.6.2-3.5-.5-5-1.5 4.5-6 9.5-13.5 10.5z"/>',
+    milk: '<path d="M7 4h10l-1 16H8z"/><path d="M7.5 11h9"/>',
+    tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-3-3z"/>',
+    magnet: '<path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 8h3M15 8h3"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+    wire: '<path d="M4 17c2-6 5-10 8-10s6 4 8 10"/><path d="M2 17h4M18 17h4"/>',
+    lens: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    medal: '<circle cx="12" cy="14" r="6"/><path d="M8.5 8.5L6 3h12l-2.5 5.5"/>',
+    medical: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 8v8M8 12h8"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    atom: '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>',
+    plane: '<path d="M2 16l20-9-9 20-2-8z"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  };
+
+  function getRepIconSvg(key, size = 22) {
+    const body = REP_ICONS[key] || REP_ICONS.atom;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
 
   // DOM References
   const modeKidBtn = document.getElementById('mode-kid');
@@ -29,6 +69,12 @@
   const boardArea = document.getElementById('pt-board-area');
   const inspectorCard = document.getElementById('inspector-card');
   const quizGrid = document.getElementById('quiz-grid');
+  const quizScoreEl = document.getElementById('quiz-score');
+  const quizCelebrateEl = document.getElementById('quiz-celebrate');
+  const quizModeAllBtn = document.getElementById('quiz-mode-all');
+  const quizModeRandomBtn = document.getElementById('quiz-mode-random');
+  const quizShuffleBtn = document.getElementById('quiz-shuffle-btn');
+  const quizResetBtn = document.getElementById('quiz-reset-btn');
 
   // --------------------------------------------------------------------------
   // 1. Category Legend Filter
@@ -83,6 +129,8 @@
       el.nameKo.toLowerCase().includes(q) ||
       el.nameEn.toLowerCase().includes(q) ||
       String(el.number) === q ||
+      el.representative.name.toLowerCase().includes(q) ||
+      el.representative.desc.toLowerCase().includes(q) ||
       el.summary.toLowerCase().includes(q) ||
       el.uses.some((u) => u.toLowerCase().includes(q)) ||
       supplyHit
@@ -123,7 +171,7 @@
 
     coreList.forEach((el) => {
       const hasSupply = Boolean(SUPPLY_BY_ELEMENT[el.symbol]);
-      const clue = el.uses[0] || el.categoryLabel;
+      const repName = el.representative.name;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `kid-el-card cat-${el.category}`;
@@ -131,11 +179,14 @@
       btn.innerHTML = `
         <div class="kid-el-top">
           <span>${el.number}</span>
-          ${hasSupply ? '<span class="kid-el-supply-dot">학용품</span>' : `<span>${el.state}</span>`}
+          ${hasSupply ? '<span class="kid-el-supply-dot">도감</span>' : `<span>${el.state}</span>`}
         </div>
         <div class="kid-el-sym">${el.symbol}</div>
         <div class="kid-el-name">${el.nameKo}</div>
-        <div class="kid-el-clue">${clue}</div>
+        <div class="kid-el-rep" title="대표 물건: ${repName}">
+          ${getRepIconSvg(el.representative.icon, 13)}
+          <span>${repName}</span>
+        </div>
       `;
       btn.addEventListener('click', () => selectElement(el.symbol));
       grid.appendChild(btn);
@@ -162,10 +213,10 @@
       btn.style.gridRow = String(el.row);
       btn.style.gridColumn = String(el.col);
       btn.setAttribute('aria-pressed', String(el.symbol === state.selectedSymbol));
-      btn.setAttribute('title', `${el.number}. ${el.nameKo} (${el.symbol}) — ${el.categoryLabel}`);
+      btn.setAttribute('title', `${el.number}. ${el.nameKo} (${el.symbol}) — 대표 물건: ${el.representative.name}`);
       btn.innerHTML = `
         <span class="pt-cell-num">${el.number}</span>
-        ${hasSupply ? '<span class="pt-cell-badge" title="학용품에 들어있는 원소"></span>' : ''}
+        ${hasSupply ? '<span class="pt-cell-badge" title="도감에 사진이 있는 원소"></span>' : ''}
         <span class="pt-cell-sym">${el.symbol}</span>
         <span class="pt-cell-name">${el.nameKo}</span>
       `;
@@ -262,12 +313,22 @@
   function renderInspector() {
     const el = ELEMENT_MAP[state.selectedSymbol] || ELEMENT_MAP.C;
     const related = SUPPLY_BY_ELEMENT[el.symbol] || [];
+    const rep = el.representative;
+    const repCatalogItem = rep.itemId ? SUPPLY_MAP[rep.itemId] : null;
+
+    const repMediaHtml = repCatalogItem
+      ? `<img class="rep-thumb" src="${repCatalogItem.image}" alt="${rep.name}">`
+      : `<div class="rep-icon-box cat-${el.category}">${getRepIconSvg(rep.icon, 26)}</div>`;
+
+    const repActionHtml = repCatalogItem
+      ? `<a class="rep-jump-link" href="index.html?item=${repCatalogItem.id}">사진과 원소 설명 자세히 보기 →</a>`
+      : '';
 
     const usesHtml = el.uses.map((u) => `<span class="use-pill">${u}</span>`).join('');
     const relatedHtml = related.length
       ? `
         <div class="inspector-section">
-          <h3>이 원소가 들어 있는 학용품 (${related.length}개)</h3>
+          <h3>이 원소가 들어 있는 생활 물건 (${related.length}개)</h3>
           <div class="related-supplies">
             ${related
               .map(
@@ -306,6 +367,16 @@
       </div>
 
       <div class="inspector-body">
+        <div class="rep-box cat-${el.category}">
+          ${repMediaHtml}
+          <div class="rep-info">
+            <span class="rep-badge">이 원소를 대표하는 물건</span>
+            <h3>${rep.name}</h3>
+            <p>${rep.desc}</p>
+            ${repActionHtml}
+          </div>
+        </div>
+
         <div class="bohr-box">
           ${buildBohrSvg(el)}
           <div class="bohr-caption">
@@ -334,44 +405,64 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. Mini 3-Question Quiz
+  // 5. Expanded 15-Question Elementary Chemistry Mini Quiz
   // --------------------------------------------------------------------------
-  const QUIZ_DATA = [
-    {
-      question: '1. 연필심(흑연)과 다이아몬드를 똑같이 이루고 있는 원소는 무엇일까요?',
-      options: [
-        { symbol: 'C', label: 'C — 탄소' },
-        { symbol: 'Fe', label: 'Fe — 철' },
-        { symbol: 'Al', label: 'Al — 알루미늄' },
-      ],
-      answer: 'C',
-      explain: '정답! 연필심과 다이아몬드는 모두 탄소(C) 원자가 배열되는 방식만 달라요.',
-    },
-    {
-      question: '2. 안전 가위 날과 스테인리스 물통이 녹슬지 않게 지켜 주는 원소는?',
-      options: [
-        { symbol: 'He', label: 'He — 헬륨' },
-        { symbol: 'Cr', label: 'Cr — 크로뮴' },
-        { symbol: 'S', label: 'S — 황' },
-      ],
-      answer: 'Cr',
-      explain: '정답! 철에 크로뮴(Cr)을 섞으면 눈에 보이지 않는 얇은 보호막이 생겨 녹을 막아요.',
-    },
-    {
-      question: '3. 볼펜 끝의 아주 작은 둥근 구슬(볼)에 쓰이는 엄청 단단한 금속은?',
-      options: [
-        { symbol: 'Na', label: 'Na — 나트륨' },
-        { symbol: 'W', label: 'W — 텅스텐' },
-        { symbol: 'Ca', label: 'Ca — 칼슘' },
-      ],
-      answer: 'W',
-      explain: '정답! 텅스텐(W)은 매우 단단해 종이 위를 수천 번 굴러도 닳지 않아요.',
-    },
-  ];
+  const quizState = {
+    mode: 'all', // 'all' (15) | 'random' (6)
+    questions: [...QUIZ_DATA],
+    solvedIds: new Set(),
+  };
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function updateQuizScore() {
+    const total = quizState.questions.length;
+    const solved = quizState.solvedIds.size;
+    if (quizScoreEl) {
+      quizScoreEl.textContent = `맞힌 문제 ${solved} / ${total}`;
+      quizScoreEl.classList.toggle('is-complete', solved === total && total > 0);
+    }
+    if (quizCelebrateEl) {
+      if (solved === total && total > 0) {
+        quizCelebrateEl.hidden = false;
+        quizCelebrateEl.textContent = `대단해요! ${total}문제를 모두 맞혔어요! 생활 속 화학 원소 박사가 되었네요!`;
+      } else {
+        quizCelebrateEl.hidden = true;
+      }
+    }
+  }
+
+  function buildQuizSet(mode, shouldShuffle = false) {
+    quizState.mode = mode;
+    quizState.solvedIds.clear();
+    if (mode === 'random') {
+      quizState.questions = shuffleArray(QUIZ_DATA).slice(0, 6);
+    } else {
+      quizState.questions = shouldShuffle ? shuffleArray(QUIZ_DATA) : [...QUIZ_DATA];
+    }
+
+    if (quizModeAllBtn && quizModeRandomBtn) {
+      quizModeAllBtn.setAttribute('aria-pressed', String(mode === 'all'));
+      quizModeRandomBtn.setAttribute('aria-pressed', String(mode === 'random'));
+    }
+    if (quizShuffleBtn) {
+      quizShuffleBtn.textContent = mode === 'random' ? '새 6문제 뽑기' : '문제 순서 섞기';
+    }
+    renderQuiz();
+  }
 
   function renderQuiz() {
     quizGrid.innerHTML = '';
-    QUIZ_DATA.forEach((q) => {
+    updateQuizScore();
+
+    quizState.questions.forEach((q, idx) => {
       const box = document.createElement('div');
       box.className = 'quiz-item';
 
@@ -380,6 +471,10 @@
         .join('');
 
       box.innerHTML = `
+        <div class="quiz-item-top">
+          <span class="quiz-num">문제 ${idx + 1}</span>
+          <a class="quiz-hint-tag" href="index.html?item=${q.supplyId}" title="${q.supplyName} 도감에서 힌트 보기">힌트: ${q.supplyName}</a>
+        </div>
         <p class="quiz-q">${q.question}</p>
         <div class="quiz-options">${optsHtml}</div>
         <p class="quiz-feedback" aria-live="polite"></p>
@@ -394,18 +489,37 @@
           const picked = btn.dataset.sym;
           if (picked === q.answer) {
             btn.classList.add('is-correct');
+            box.classList.add('is-solved');
             feedback.textContent = q.explain;
             feedback.style.color = '#14532D';
+            quizState.solvedIds.add(q.id);
+            updateQuizScore();
             selectElement(q.answer);
           } else {
             btn.classList.add('is-wrong');
-            feedback.textContent = '아쉬워요! 위 주기율표에서 힌트를 찾아 다시 골라 보세요.';
+            feedback.textContent = '아쉬워요! 위 주기율표나 힌트 학용품을 보고 다시 골라 보세요.';
             feedback.style.color = '#881337';
           }
         });
       });
 
       quizGrid.appendChild(box);
+    });
+  }
+
+  if (quizModeAllBtn) {
+    quizModeAllBtn.addEventListener('click', () => buildQuizSet('all', false));
+  }
+  if (quizModeRandomBtn) {
+    quizModeRandomBtn.addEventListener('click', () => buildQuizSet('random', true));
+  }
+  if (quizShuffleBtn) {
+    quizShuffleBtn.addEventListener('click', () => buildQuizSet(quizState.mode, true));
+  }
+  if (quizResetBtn) {
+    quizResetBtn.addEventListener('click', () => {
+      quizState.solvedIds.clear();
+      renderQuiz();
     });
   }
 

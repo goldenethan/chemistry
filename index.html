@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>생활 속 화학 실험실 — 초등학생 학용품 원소 도감</title>
-  <meta name="description" content="필통, 연필, 지우개, 가위 등 초등학생 학용품에 숨어 있는 화학 원소 기호와 초등학생이 알기 쉬운 원소주기율표를 만나 보세요.">
+  <meta name="description" content="연필, 딱풀, 안전 가위, 수정테이프 등 학용품 32종과 헬륨 풍선, 배터리, 소금, 바나나, 금메달 등 원소 대표 물건 20종까지 총 52종 생활 물건의 화학 원소를 만나 보세요.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
         <div class="hero-copy">
           <h1>필통 속 학용품에는 어떤 원소가 숨어 있을까?</h1>
           <p class="hero-lead">
-            매일 쓰는 연필, 필통, 지우개, 가위까지 모두 작은 화학 원소들이 모여 만들어졌어요.
+            매일 쓰는 연필, 딱풀, 안전 가위, 수정테이프, 공책, 물감까지 모두 작은 화학 원소들이 모여 만들어졌어요.
             물건 사진과 원소 기호를 눌러 보며 내 책상 위 숨은 과학을 찾아보세요.
           </p>
           <div class="hero-actions">
@@ -89,8 +89,8 @@
       <div class="container">
         <div class="ribbon-box">
           <div class="ribbon-header">
-            <h2>원소 기호로 학용품 찾아보기</h2>
-            <p class="ribbon-hint">원소를 누르면 그 원소가 들어 있는 학용품만 골라 보여 줘요.</p>
+            <h2>원소 기호로 생활 물건 찾아보기</h2>
+            <p class="ribbon-hint">원소를 누르면 그 원소가 들어 있는 학용품과 대표 물건만 골라 보여 줘요.</p>
           </div>
           <div class="element-ribbon" id="element-ribbon"></div>
           <div class="active-element-banner" id="active-element-banner" hidden>
@@ -109,16 +109,18 @@
       <div class="container">
         <div class="catalog-toolbar">
           <div class="catalog-heading">
-            <h2>초등학생 학용품 화학 도감</h2>
-            <p>각 학용품에 들어 있는 원소 기호를 누르면 원소주기율표 설명으로 바로 이동해요.</p>
+            <h2>초등학생 학용품·원소 대표 물건 도감 <span class="catalog-count" id="catalog-count">52종</span></h2>
+            <p>각 물건에 들어 있는 원소 기호를 누르면 원소주기율표 설명과 대표 물건으로 바로 이동해요.</p>
           </div>
 
           <div class="catalog-controls">
-            <div class="filter-tabs" role="group" aria-label="학용품 분류">
+            <div class="filter-tabs" role="group" aria-label="생활 물건 분류">
               <button type="button" class="filter-tab" data-category="전체" aria-pressed="true">전체</button>
               <button type="button" class="filter-tab" data-category="필기구" aria-pressed="false">필기구</button>
               <button type="button" class="filter-tab" data-category="정리·도구" aria-pressed="false">정리·도구</button>
+              <button type="button" class="filter-tab" data-category="종이·공책" aria-pressed="false">종이·공책</button>
               <button type="button" class="filter-tab" data-category="미술·생활" aria-pressed="false">미술·생활</button>
+              <button type="button" class="filter-tab" data-category="원소 대표 물건" aria-pressed="false">원소 대표 물건</button>
             </div>
 
             <div class="search-box">
@@ -126,14 +128,40 @@
                 <circle cx="11" cy="11" r="8"/>
                 <path d="m21 21-4.3-4.3"/>
               </svg>
-              <label for="supply-search" class="sr-only">학용품 또는 원소 검색</label>
-              <input id="supply-search" class="search-input" type="search" placeholder="연필, 필통, 탄소, Fe 검색">
+              <label for="supply-search" class="sr-only">학용품, 대표 물건 또는 원소 검색</label>
+              <input id="supply-search" class="search-input" type="search" placeholder="딱풀, 풍선, 바나나, 소금, Au 검색">
             </div>
           </div>
         </div>
 
         <div class="supply-grid" id="supply-grid">
           <!-- Cards rendered by js/home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Quick Mini Quiz Section -->
+    <section class="quiz-section" id="home-quiz" aria-label="학용품 화학 미니 퀴즈">
+      <div class="container">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <div>
+              <h2>학용품 화학 미니 퀴즈 — 오늘의 3문제 도전!</h2>
+              <p class="quiz-sub">방금 살펴본 학용품 속 원소를 떠올리며 풀어 보세요. 힌트 버튼을 누르면 해당 학용품 관찰 노트가 열려요.</p>
+            </div>
+            <div class="quiz-score-pill" id="home-quiz-score" aria-live="polite">맞힌 문제 0 / 3</div>
+          </div>
+
+          <div class="quiz-toolbar">
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="home-quiz-shuffle">새 3문제 뽑기</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="home-quiz-reset">다시 풀기</button>
+            </div>
+            <a class="bench-link" href="periodic-table.html#quiz">15문제 전체 도전하기</a>
+          </div>
+
+          <div class="quiz-celebrate" id="home-quiz-celebrate" hidden aria-live="polite"></div>
+          <div class="quiz-grid" id="home-quiz-grid"></div>
         </div>
       </div>
     </section>
