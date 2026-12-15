@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>생활 속 화학 실험실 — 초등학생 학용품 원소 도감</title>
-  <meta name="description" content="연필, 딱풀, 안전 가위, 수정테이프 등 학용품 32종과 헬륨 풍선, 배터리, 소금, 바나나, 금메달 등 원소 대표 물건 20종까지 총 52종 생활 물건의 화학 원소를 만나 보세요.">
+  <title>생활 속 화학 실험실 — 학용품·거실 물건 원소 도감</title>
+  <meta name="description" content="연필, 딱풀, 안전 가위 같은 학용품 32종과 소파, 스마트 TV, 전자시계, 에어컨 등 거실 물건 12종, 원소 대표 물건 20종까지 총 64종 생활 물건의 화학 원소와 재미있는 원소 게임을 만나 보세요.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-title">생활 속 화학 실험실</span>
-          <span class="brand-sub">초등학생 학용품 원소 탐험</span>
+          <span class="brand-sub">학용품·거실 물건 원소 탐험</span>
         </span>
       </a>
 
@@ -32,7 +32,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
           </svg>
-          생활 물건 (학용품)
+          생활 물건 도감
         </a>
         <a class="nav-link" href="periodic-table.html">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -43,6 +43,15 @@
           </svg>
           초등 원소주기율표
         </a>
+        <a class="nav-link" href="games.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="3"/>
+            <path d="M6 12h4M8 10v4"/>
+            <circle cx="15" cy="11" r="1"/>
+            <circle cx="17.5" cy="13" r="1"/>
+          </svg>
+          원소 게임방
+        </a>
       </nav>
     </div>
   </header>
@@ -52,14 +61,15 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>필통 속 학용품에는 어떤 원소가 숨어 있을까?</h1>
+          <h1>필통 속 학용품과 우리 집 거실에는 어떤 원소가 숨어 있을까?</h1>
           <p class="hero-lead">
-            매일 쓰는 연필, 딱풀, 안전 가위, 수정테이프, 공책, 물감까지 모두 작은 화학 원소들이 모여 만들어졌어요.
-            물건 사진과 원소 기호를 눌러 보며 내 책상 위 숨은 과학을 찾아보세요.
+            매일 쓰는 연필·딱풀·가위부터 거실 소파·스마트 TV·전자시계·에어컨까지 모두 작은 화학 원소들이 모여 만들어졌어요.
+            물건 사진과 원소 기호를 눌러 보며 우리 주변의 숨은 과학을 찾아보세요.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalog">학용품 도감 보기</a>
-            <a class="btn btn-secondary" href="periodic-table.html">초등 원소주기율표 열기</a>
+            <a class="btn btn-primary" href="#catalog">생활 물건 도감 보기</a>
+            <a class="btn btn-teal" href="games.html">원소 게임방 놀러 가기</a>
+            <a class="btn btn-secondary" href="#curiosity-search">없는 물건 물어보기</a>
           </div>
         </div>
 
@@ -85,12 +95,12 @@
     </section>
 
     <!-- Quick Element Filter Ribbon -->
-    <section class="element-ribbon-section" aria-label="원소별 학용품 찾기">
+    <section class="element-ribbon-section" aria-label="원소별 생활 물건 찾기">
       <div class="container">
         <div class="ribbon-box">
           <div class="ribbon-header">
             <h2>원소 기호로 생활 물건 찾아보기</h2>
-            <p class="ribbon-hint">원소를 누르면 그 원소가 들어 있는 학용품과 대표 물건만 골라 보여 줘요.</p>
+            <p class="ribbon-hint">원소를 누르면 그 원소가 들어 있는 학용품, 거실 물건, 대표 물건만 골라 보여 줘요.</p>
           </div>
           <div class="element-ribbon" id="element-ribbon"></div>
           <div class="active-element-banner" id="active-element-banner" hidden>
@@ -104,18 +114,19 @@
       </div>
     </section>
 
-    <!-- School Supplies Specimen Catalog -->
+    <!-- Living Room & School Supplies Specimen Catalog -->
     <section class="catalog-section" id="catalog">
       <div class="container">
         <div class="catalog-toolbar">
           <div class="catalog-heading">
-            <h2>초등학생 학용품·원소 대표 물건 도감 <span class="catalog-count" id="catalog-count">52종</span></h2>
+            <h2>학용품·거실 물건·원소 대표 도감 <span class="catalog-count" id="catalog-count">총 64종</span></h2>
             <p>각 물건에 들어 있는 원소 기호를 누르면 원소주기율표 설명과 대표 물건으로 바로 이동해요.</p>
           </div>
 
           <div class="catalog-controls">
             <div class="filter-tabs" role="group" aria-label="생활 물건 분류">
               <button type="button" class="filter-tab" data-category="전체" aria-pressed="true">전체</button>
+              <button type="button" class="filter-tab" data-category="거실 물건" aria-pressed="false">거실 물건</button>
               <button type="button" class="filter-tab" data-category="필기구" aria-pressed="false">필기구</button>
               <button type="button" class="filter-tab" data-category="정리·도구" aria-pressed="false">정리·도구</button>
               <button type="button" class="filter-tab" data-category="종이·공책" aria-pressed="false">종이·공책</button>
@@ -128,8 +139,8 @@
                 <circle cx="11" cy="11" r="8"/>
                 <path d="m21 21-4.3-4.3"/>
               </svg>
-              <label for="supply-search" class="sr-only">학용품, 대표 물건 또는 원소 검색</label>
-              <input id="supply-search" class="search-input" type="search" placeholder="딱풀, 풍선, 바나나, 소금, Au 검색">
+              <label for="supply-search" class="sr-only">도감 내 물건 또는 원소 검색</label>
+              <input id="supply-search" class="search-input" type="search" placeholder="소파, TV, 전자시계, 딱풀, Au 검색">
             </div>
           </div>
         </div>
@@ -140,14 +151,91 @@
       </div>
     </section>
 
+    <!-- Second Search Box: Anything Chemistry Encyclopedia (Prevents curiosity gaps!) -->
+    <section class="omni-search-section" id="curiosity-search" aria-label="홈페이지에 없는 물건 원소 백과 검색">
+      <div class="container">
+        <div class="omni-card">
+          <div class="omni-header">
+            <div class="omni-title-wrap">
+              <span class="omni-badge">무엇이든 원소 백과</span>
+              <h2>홈페이지 도감에 없는 물건이 궁금하다면 여기서 바로 물어보세요!</h2>
+              <p>
+                스마트폰, 냉장고, 자동차, 불꽃놀이, 프라이팬, 아이스크림처럼 도감에 없는 물건도 입력하면
+                어떤 화학 원소로 이루어졌는지 바로 분석해 주고, 더 깊은 백과사전 검색까지 한 번에 연결해 드려요.
+              </p>
+            </div>
+          </div>
+
+          <form class="omni-form" id="omni-search-form" role="search">
+            <div class="omni-input-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <label for="omni-search-input" class="sr-only">궁금한 물건 이름 입력</label>
+              <input
+                id="omni-search-input"
+                class="omni-input"
+                type="search"
+                placeholder="예: 스마트폰, 냉장고, 자동차, 불꽃놀이, 프라이팬, 피아노, 우산..."
+                autocomplete="off"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary">원소 분석하기</button>
+          </form>
+
+          <div class="omni-suggestions" aria-label="추천 궁금한 물건">
+            <span class="omni-sug-label">많이 궁금해하는 물건:</span>
+            <button type="button" class="omni-sug-chip" data-query="스마트폰">스마트폰</button>
+            <button type="button" class="omni-sug-chip" data-query="냉장고">냉장고</button>
+            <button type="button" class="omni-sug-chip" data-query="자동차">자동차</button>
+            <button type="button" class="omni-sug-chip" data-query="불꽃놀이">불꽃놀이</button>
+            <button type="button" class="omni-sug-chip" data-query="프라이팬">프라이팬</button>
+            <button type="button" class="omni-sug-chip" data-query="우산">우산</button>
+            <button type="button" class="omni-sug-chip" data-query="피아노">피아노</button>
+            <button type="button" class="omni-sug-chip" data-query="아이스크림">아이스크림</button>
+            <button type="button" class="omni-sug-chip" data-query="사람 몸">사람 몸</button>
+          </div>
+
+          <div class="omni-result" id="omni-search-result" aria-live="polite" hidden>
+            <!-- Instant chemistry breakdown + external encyclopedia buttons injected by js/home.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Arcade Banner -->
+    <section class="promo-section promo-games-section">
+      <div class="container">
+        <div class="promo-card promo-card-games">
+          <div class="promo-copy">
+            <h2>놀면서 저절로 외워지는 원소 게임방!</h2>
+            <p>
+              <strong>원소 빙고</strong>, <strong>원소 메모리 짝 맞추기</strong>, <strong>원소 카드 대결</strong>,
+              그리고 <strong>생활 물건 원소 조합 실험</strong>까지 4가지 과학 게임을 즐겨 보세요.
+            </p>
+          </div>
+
+          <div class="promo-game-badges" aria-hidden="true">
+            <span class="promo-game-pill">원소 빙고</span>
+            <span class="promo-game-pill">메모리 짝꿍</span>
+            <span class="promo-game-pill">카드 배틀</span>
+            <span class="promo-game-pill">물건 조합</span>
+          </div>
+
+          <a class="btn btn-primary" href="games.html">원소 게임방 입장하기</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Home Quick Mini Quiz Section -->
-    <section class="quiz-section" id="home-quiz" aria-label="학용품 화학 미니 퀴즈">
+    <section class="quiz-section" id="home-quiz" aria-label="생활 화학 미니 퀴즈">
       <div class="container">
         <div class="quiz-card">
           <div class="quiz-header">
             <div>
-              <h2>학용품 화학 미니 퀴즈 — 오늘의 3문제 도전!</h2>
-              <p class="quiz-sub">방금 살펴본 학용품 속 원소를 떠올리며 풀어 보세요. 힌트 버튼을 누르면 해당 학용품 관찰 노트가 열려요.</p>
+              <h2>생활 속 화학 미니 퀴즈 — 오늘의 3문제 도전!</h2>
+              <p class="quiz-sub">학용품과 거실 물건 속 원소를 떠올리며 풀어 보세요. 힌트 버튼을 누르면 해당 물건 관찰 노트가 열려요.</p>
             </div>
             <div class="quiz-score-pill" id="home-quiz-score" aria-live="polite">맞힌 문제 0 / 3</div>
           </div>
@@ -157,7 +245,7 @@
               <button type="button" class="btn btn-primary btn-sm" id="home-quiz-shuffle">새 3문제 뽑기</button>
               <button type="button" class="btn btn-secondary btn-sm" id="home-quiz-reset">다시 풀기</button>
             </div>
-            <a class="bench-link" href="periodic-table.html#quiz">15문제 전체 도전하기</a>
+            <a class="bench-link" href="periodic-table.html#quiz">20문제 전체 도전하기</a>
           </div>
 
           <div class="quiz-celebrate" id="home-quiz-celebrate" hidden aria-live="polite"></div>
@@ -191,11 +279,11 @@
     </section>
   </main>
 
-  <!-- School Supply Detail Inspection Modal -->
+  <!-- Item Detail Inspection Modal -->
   <div class="modal-backdrop" id="supply-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 id="modal-title">학용품 관찰 노트</h2>
+        <h2 id="modal-title">생활 물건 관찰 노트</h2>
         <button type="button" class="modal-close" id="modal-close" aria-label="관찰 창 닫기">&times;</button>
       </div>
       <div class="modal-content" id="modal-body"></div>
@@ -205,16 +293,18 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>생활 속 화학 실험실</strong> — 초등학생을 위한 학용품 원소 기호 및 원소주기율표 안내
+        <strong>생활 속 화학 실험실</strong> — 초등학생을 위한 학용품·거실 물건 원소 도감, 주기율표 및 원소 게임방
       </div>
       <div class="footer-links">
-        <a href="index.html">생활 물건</a>
+        <a href="index.html">생활 물건 도감</a>
         <a href="periodic-table.html">원소주기율표</a>
+        <a href="games.html">원소 게임방</a>
       </div>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/music.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

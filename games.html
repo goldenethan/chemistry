@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원소 게임방 — 생활 속 화학 실험실</title>
+  <meta name="description" content="원소 빙고, 원소 메모리 짝 맞추기, 원소 카드놀이 대결, 생활 물건 원소 조합 실험까지 초등학생을 위한 4가지 신나는 화학 게임을 즐겨 보세요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/>
+            <path d="M8.5 14h7"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">생활 속 화학 실험실</span>
+          <span class="brand-sub">학용품·거실 물건 원소 탐험</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="index.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+          생활 물건 도감
+        </a>
+        <a class="nav-link" href="periodic-table.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          초등 원소주기율표
+        </a>
+        <a class="nav-link" href="games.html" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="3"/>
+            <path d="M6 12h4M8 10v4"/>
+            <circle cx="15" cy="11" r="1"/>
+            <circle cx="17.5" cy="13" r="1"/>
+          </svg>
+          원소 게임방
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-hero games-hero">
+      <div class="container">
+        <div class="pt-hero-row">
+          <div>
+            <h1>놀면서 배우는 원소 게임방</h1>
+            <p>
+              원소 빙고, 원소 메모리 게임, 원소 카드 대결, 물건 조합 실험실까지!
+              게임을 즐기면 실시간 배경음악도 게임 분위기에 맞게 자동으로 바뀌어요.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="index.html">생활 물건 도감으로 돌아가기</a>
+        </div>
+
+        <div class="game-switcher" role="tablist" aria-label="원소 게임 선택">
+          <button type="button" class="game-tab" role="tab" data-game="bingo" aria-selected="true">
+            <strong>원소 빙고</strong>
+            <span>힌트 보고 빙고 완성!</span>
+          </button>
+          <button type="button" class="game-tab" role="tab" data-game="memory" aria-selected="false">
+            <strong>원소 메모리 게임</strong>
+            <span>카드 뒤집어 짝 맞추기</span>
+          </button>
+          <button type="button" class="game-tab" role="tab" data-game="cards" aria-selected="false">
+            <strong>원소 카드놀이</strong>
+            <span>케미봇과 원소 능력 대결</span>
+          </button>
+          <button type="button" class="game-tab" role="tab" data-game="craft" aria-selected="false">
+            <strong>물건 조합 실험실</strong>
+            <span>원소를 섞어 물건 만들기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container games-stage-section">
+      <!-- ================================================================
+           GAME 1: 원소 빙고 (Element Bingo)
+           ================================================================ -->
+      <div class="game-panel" id="panel-bingo" role="tabpanel">
+        <div class="game-card">
+          <div class="game-panel-head">
+            <div>
+              <h2>원소 빙고 — 힌트를 보고 알맞은 원소를 눌러 빙고를 완성해요!</h2>
+              <p class="game-sub">가로·세로·대각선 줄을 완성하면 빙고! 목표 줄 수를 채우면 실험실 챔피언이 돼요.</p>
+            </div>
+            <div class="game-stats-row">
+              <span class="stat-pill" id="bingo-lines-pill">완성 0 / 2줄</span>
+              <span class="stat-pill is-teal" id="bingo-hits-pill">찾은 원소 0개</span>
+            </div>
+          </div>
+
+          <div class="game-controls-bar">
+            <div class="mode-switch" role="group" aria-label="빙고판 크기">
+              <button type="button" class="mode-btn" id="bingo-size-3" aria-pressed="true">3×3 초등 빙고 (2줄 목표)</button>
+              <button type="button" class="mode-btn" id="bingo-size-4" aria-pressed="false">4×4 도전 빙고 (3줄 목표)</button>
+            </div>
+            <div class="game-control-actions">
+              <label class="inline-check">
+                <input type="checkbox" id="bingo-hide-names">
+                <span>원소 기호만 보고 도전</span>
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="bingo-new-btn">새 빙고판 만들기</button>
+            </div>
+          </div>
+
+          <div class="bingo-layout">
+            <div class="bingo-clue-box" aria-live="polite">
+              <div class="clue-badge" id="bingo-clue-badge">이번 문제 힌트</div>
+              <p class="clue-text" id="bingo-clue-text">힌트를 불러오는 중...</p>
+              <p class="clue-extra" id="bingo-clue-extra"></p>
+              <div class="clue-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="bingo-hint-btn">추가 힌트 보기</button>
+                <button type="button" class="btn btn-primary btn-sm" id="bingo-skip-btn">다른 힌트 뽑기</button>
+              </div>
+              <div class="game-feedback-banner" id="bingo-feedback" hidden></div>
+            </div>
+
+            <div class="bingo-board-wrap">
+              <div class="bingo-board size-3" id="bingo-board" aria-label="원소 빙고판"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           GAME 2: 원소 메모리 게임 (Element Memory Match)
+           ================================================================ -->
+      <div class="game-panel" id="panel-memory" role="tabpanel" hidden>
+        <div class="game-card">
+          <div class="game-panel-head">
+            <div>
+              <h2>원소 메모리 게임 — 카드를 뒤집어 짝꿍을 찾아요!</h2>
+              <p class="game-sub">원소 기호 카드와 이름·대표 물건 카드를 짝지어 기억력을 키워 보세요.</p>
+            </div>
+            <div class="game-stats-row">
+              <span class="stat-pill" id="mem-pairs-pill">맞힌 짝 0 / 6</span>
+              <span class="stat-pill is-teal" id="mem-moves-pill">뒤집기 0회</span>
+              <span class="stat-pill is-amber" id="mem-time-pill">00:00</span>
+            </div>
+          </div>
+
+          <div class="game-controls-bar">
+            <div class="mode-switch" role="group" aria-label="메모리 난이도">
+              <button type="button" class="mode-btn mem-size-btn" data-pairs="6" aria-pressed="true">쉬움 (6쌍)</button>
+              <button type="button" class="mode-btn mem-size-btn" data-pairs="8" aria-pressed="false">보통 (8쌍)</button>
+              <button type="button" class="mode-btn mem-size-btn" data-pairs="10" aria-pressed="false">도전 (10쌍)</button>
+            </div>
+            <div class="game-control-actions">
+              <div class="mode-switch" role="group" aria-label="짝 맞추기 방식">
+                <button type="button" class="mode-btn mem-mode-btn" data-mode="match" aria-pressed="true">기호 ↔ 이름·물건</button>
+                <button type="button" class="mode-btn mem-mode-btn" data-mode="same" aria-pressed="false">같은 카드 찾기</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="mem-restart-btn">새 게임 시작</button>
+            </div>
+          </div>
+
+          <div class="memory-fact-bar" id="mem-fact-bar" aria-live="polite">
+            카드 두 장을 뒤집어 같은 원소 짝꿍을 찾아 보세요!
+          </div>
+
+          <div class="memory-grid pairs-6" id="memory-grid" aria-label="원소 메모리 카드판"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           GAME 3: 원소 카드놀이 — 원소 능력 대결 (Element Card Battle)
+           ================================================================ -->
+      <div class="game-panel" id="panel-cards" role="tabpanel" hidden>
+        <div class="game-card">
+          <div class="game-panel-head">
+            <div>
+              <h2>원소 카드놀이 — 케미봇과 7라운드 원소 대결!</h2>
+              <p class="game-sub">내 카드의 4가지 과학 능력 중 가장 자신 있는 능력을 눌러 AI 로봇 "케미봇"을 이겨 보세요!</p>
+            </div>
+            <div class="game-stats-row">
+              <span class="stat-pill" id="card-round-pill">라운드 1 / 7</span>
+              <span class="stat-pill is-teal" id="card-score-pill">나 0 : 0 케미봇</span>
+            </div>
+          </div>
+
+          <div class="game-controls-bar">
+            <div class="card-rule-tip">
+              팁: 무거운 금속은 <strong>원자번호·전자 껍질</strong>이 강하고, 수소·탄소는 <strong>가벼움·생활 활용도</strong>가 아주 강해요!
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="card-new-btn">새 카드 대결 시작</button>
+          </div>
+
+          <div class="battle-arena">
+            <div class="battle-side">
+              <div class="battle-owner-tag is-player">나의 원소 카드</div>
+              <div class="battle-card-slot" id="player-card-slot"></div>
+            </div>
+
+            <div class="battle-center">
+              <div class="battle-vs" id="battle-vs">VS</div>
+              <div class="battle-result-box" id="battle-result-box" aria-live="polite">
+                왼쪽 내 카드에서 대결할 과학 능력 버튼을 눌러 주세요!
+              </div>
+              <button type="button" class="btn btn-primary" id="card-next-btn" hidden>다음 라운드 카드 뽑기</button>
+            </div>
+
+            <div class="battle-side">
+              <div class="battle-owner-tag is-bot">케미봇의 원소 카드</div>
+              <div class="battle-card-slot" id="bot-card-slot"></div>
+            </div>
+          </div>
+
+          <div class="battle-log" id="battle-log" aria-label="라운드 대결 기록"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           GAME 4: 물건 조합 실험실 (Object Synthesis Lab)
+           ================================================================ -->
+      <div class="game-panel" id="panel-craft" role="tabpanel" hidden>
+        <div class="game-card">
+          <div class="game-panel-head">
+            <div>
+              <h2>물건 조합 실험실 — 알맞은 원소를 비커에 넣어 물건을 완성해요!</h2>
+              <p class="game-sub">소파, 스마트 TV, 전자시계, 연필 등 생활 물건을 이루는 진짜 원소들을 골라 조합해 보세요.</p>
+            </div>
+            <div class="game-stats-row">
+              <span class="stat-pill is-teal" id="craft-streak-pill">연속 완성 0개</span>
+              <span class="stat-pill" id="craft-total-pill">완성한 물건 0개</span>
+            </div>
+          </div>
+
+          <div class="craft-arena">
+            <div class="craft-target-card" id="craft-target-card"></div>
+
+            <div class="craft-workbench">
+              <div class="craft-beaker-box">
+                <div class="craft-beaker-head">
+                  <strong>실험 비커 — 필요한 원소를 모두 담아 주세요</strong>
+                  <span id="craft-progress-label">0 / 3</span>
+                </div>
+                <div class="craft-slots" id="craft-slots"></div>
+                <p class="craft-feedback" id="craft-feedback" aria-live="polite"></p>
+                <div class="craft-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="craft-hint-btn">부품 힌트 보기</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="craft-next-btn">다른 물건 도전하기</button>
+                </div>
+              </div>
+
+              <div class="craft-shelf">
+                <div class="craft-shelf-label">시약 선반에서 원소 고르기</div>
+                <div class="craft-reagents" id="craft-reagents"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>생활 속 화학 실험실</strong> — 놀면서 배우는 초등학생 원소 게임방
+      </div>
+      <div class="footer-links">
+        <a href="index.html">생활 물건 도감</a>
+        <a href="periodic-table.html">원소주기율표</a>
+        <a href="games.html">원소 게임방</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

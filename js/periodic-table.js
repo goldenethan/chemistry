@@ -4,6 +4,10 @@
 
 (() => {
   const { CATEGORY_META, ELEMENTS, ELEMENT_MAP, SCHOOL_SUPPLIES, QUIZ_DATA } = window.CHEM_DATA;
+  const music = window.CHEM_MUSIC || {
+    setScene: () => {},
+    playSfx: () => {},
+  };
 
   const state = {
     mode: 'kid', // 'kid' (29 core) | 'full' (118 table)
@@ -145,6 +149,8 @@
     state.selectedSymbol = symbol;
     if (updateHash) {
       history.replaceState(null, '', `#${symbol}`);
+      music.playSfx('click');
+      music.setScene('inspect', `${ELEMENT_MAP[symbol].nameKo}(${symbol}) 관찰 중`);
     }
     renderBoard();
     renderInspector();
@@ -485,6 +491,7 @@
 
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
+          music.setScene('quiz', '주기율표 원소 퀴즈 도전 중');
           buttons.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
           const picked = btn.dataset.sym;
           if (picked === q.answer) {
@@ -492,13 +499,18 @@
             box.classList.add('is-solved');
             feedback.textContent = q.explain;
             feedback.style.color = '#14532D';
+            const wasNew = !quizState.solvedIds.has(q.id);
             quizState.solvedIds.add(q.id);
+            if (wasNew) {
+              music.playSfx(quizState.solvedIds.size === quizState.questions.length ? 'win' : 'correct');
+            }
             updateQuizScore();
-            selectElement(q.answer);
+            selectElement(q.answer, false);
           } else {
             btn.classList.add('is-wrong');
-            feedback.textContent = '아쉬워요! 위 주기율표나 힌트 학용품을 보고 다시 골라 보세요.';
+            feedback.textContent = '아쉬워요! 위 주기율표나 힌트 물건을 보고 다시 골라 보세요.';
             feedback.style.color = '#881337';
+            music.playSfx('wrong');
           }
         });
       });
@@ -560,6 +572,7 @@
   window.addEventListener('hashchange', applyHash);
 
   // Init
+  music.setScene('inspect', '원소주기율표 탐험 중');
   renderLegend();
   applyHash();
   renderBoard();
